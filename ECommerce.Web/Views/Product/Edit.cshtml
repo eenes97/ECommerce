@@ -1,0 +1,261 @@
+﻿@model ECommerce.Web.ViewModels.Products.ProductEditViewModel
+@{
+    ViewData["Title"] = "Ürün Düzenle";
+}
+
+<!-- Hero Section Begin -->
+<section class="hero hero-normal">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-3">
+                <div class="hero__categories">
+
+                    <div class="hero__categories__all">
+                        <i class="fa fa-bars"></i>
+                        <span>All departments</span>
+                    </div>
+
+                    <ul>
+                        <li><a href="#">Fresh Meat</a></li>
+                        <li><a href="#">Vegetables</a></li>
+                        <li><a href="#">Fruit & Nut Gifts</a></li>
+                        <li><a href="#">Fresh Berries</a></li>
+                        <li><a href="#">Ocean Foods</a></li>
+                        <li><a href="#">Butter & Eggs</a></li>
+                        <li><a href="#">Fastfood</a></li>
+                        <li><a href="#">Fresh Onion</a></li>
+                        <li><a href="#">Papayaya & Crisps</a></li>
+                        <li><a href="#">Oatmeal</a></li>
+                        <li><a href="#">Fresh Bananas</a></li>
+                    </ul>
+
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+
+                <div class="hero__search">
+
+                    <div class="hero__search__form">
+                        <form action="#">
+
+                            <div class="hero__search__categories">
+                                All Categories
+                                <span class="arrow_carrot-down"></span>
+                            </div>
+
+                            <input type="text"
+                                   placeholder="What do you need?">
+
+                            <button type="submit"
+                                    class="site-btn">
+                                SEARCH
+                            </button>
+
+                        </form>
+                    </div>
+
+                    <div class="hero__search__phone">
+
+                        <div class="hero__search__phone__icon">
+                            <i class="fa fa-phone"></i>
+                        </div>
+
+                        <div class="hero__search__phone__text">
+                            <h5>+90 312 000 00 00</h5>
+                            <span>support 24/7 time</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- Hero Section End -->
+<!-- Breadcrumb Section Begin -->
+<section class="breadcrumb-section set-bg"
+         data-setbg="/ogani/img/breadcrumb.jpg">
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-12 text-center">
+
+                <div class="breadcrumb__text">
+
+                    <h2>Edit Product</h2>
+
+                    <div class="breadcrumb__option">
+
+                        <a asp-controller="Home"
+                           asp-action="Index">
+                            Home
+                        </a>
+
+                        <a asp-controller="Profile"
+                           asp-action="MyProducts">
+                            My Products
+                        </a>
+
+                        <span>Edit Product</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+<!-- Breadcrumb Section End -->
+<!-- Edit Product Section Begin -->
+<section class="checkout spad">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8 col-md-10">
+
+                <div class="checkout__form">
+
+                    <h4>Edit Product</h4>
+
+                    @if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success mt-3 mb-4" role="alert">
+        <i class="fa fa-check-circle"></i>
+        @successMessage
+    </div>
+}
+
+                    
+<form asp-controller="Product"
+      asp-action="Edit"
+      asp-route-id="@Model.Id"
+      method="post">
+
+    @Html.AntiForgeryToken()
+
+    <input asp-for="Id" type="hidden" />
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger mb-3"></div>
+
+    <!-- Product Name -->
+    <div class="checkout__input">
+        <p>Product Name<span>*</span></p>
+
+        <input asp-for="Name"
+               type="text"
+               placeholder="Enter product name" />
+
+        <span asp-validation-for="Name"
+              class="text-danger"></span>
+    </div>
+
+    <!-- Category -->
+    <div class="checkout__input">
+        <p>Category<span>*</span></p>
+
+        <select asp-for="CategoryId"
+                asp-items="ViewBag.Categories"
+                class="form-control product-category-select">
+            <option value="0">Select Category</option>
+        </select>
+
+        <span asp-validation-for="CategoryId"
+              class="text-danger"></span>
+    </div>
+
+    <!-- Price -->
+    <div class="checkout__input mt-4">
+        <p>Price<span>*</span></p>
+
+        <input asp-for="Price"
+               type="number"
+               step="0.01"
+               min="0.01"
+               placeholder="Enter product price" />
+
+        <span asp-validation-for="Price"
+              class="text-danger"></span>
+    </div>
+
+    <!-- Description -->
+    <div class="checkout__input">
+        <p>Description</p>
+
+        <textarea asp-for="Details"
+                  class="form-control"
+                  rows="6"
+                  placeholder="Enter product description"></textarea>
+
+        <span asp-validation-for="Details"
+              class="text-danger"></span>
+    </div>
+
+    <!-- Stock Amount -->
+    <div class="checkout__input mt-4">
+        <p>Stock Amount<span>*</span></p>
+
+        <input asp-for="StockAmount"
+               type="number"
+               min="0"
+               max="255"
+               placeholder="Enter stock amount" />
+
+        <span asp-validation-for="StockAmount"
+              class="text-danger"></span>
+    </div>
+
+    <!-- Buttons -->
+    <div class="mt-4">
+        <button type="submit" class="site-btn">
+            UPDATE PRODUCT
+        </button>
+
+        <a asp-controller="Profile"
+           asp-action="MyProducts"
+           class="btn btn-secondary ml-2">
+            CANCEL
+        </a>
+    </div>
+</form>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- Edit Product Section End -->
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function () {
+            var categorySelect = $('.product-category-select');
+
+            categorySelect.next('.nice-select').remove();
+
+            categorySelect.css({
+                'display': 'block',
+                'width': '100%',
+                'height': '45px'
+            });
+        });
+    </script>
+}

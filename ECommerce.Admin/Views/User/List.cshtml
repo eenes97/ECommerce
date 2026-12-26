@@ -1,0 +1,120 @@
+﻿@model ECommerce.Admin.Models.User.UserListViewModel
+
+@{
+    ViewData["Title"] = "Kullanıcı Listesi";
+}
+
+<div class="container mt-4 mb-5">
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2>Kullanıcı Listesi</h2>
+
+            <p class="text-muted">
+                Sisteme kayıtlı kullanıcıları görüntüleyebilir
+                ve satıcı hesaplarını onaylayabilirsiniz.
+            </p>
+        </div>
+    </div>
+
+    @if (TempData["UserSuccess"] is string successMessage)
+    {
+        <div class="alert alert-success" role="alert">
+            @successMessage
+        </div>
+    }
+
+    @if (TempData["UserError"] is string errorMessage)
+    {
+        <div class="alert alert-danger" role="alert">
+            @errorMessage
+        </div>
+    }
+
+    @if (Model.Users.Count == 0)
+    {
+        <div class="alert alert-info">
+            Sistemde kayıtlı kullanıcı bulunamadı.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped table-hover">
+
+                <thead class="thead-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>E-posta Adresi</th>
+                        <th>Kullanıcı Rolü</th>
+                        <th>Hesap Durumu</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var user in Model.Users)
+                    {
+                        <tr>
+                            <td>@user.Id</td>
+
+                            <td>@user.Email</td>
+
+                            <td>@user.RoleName</td>
+
+                            <td>
+                                @if (user.Enabled)
+                                {
+                                    <span class="badge badge-success">
+                                        Aktif
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-danger">
+                                        Pasif
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (user.RoleName == "seller" && !user.Enabled)
+                                {
+                                    <form asp-controller="User"
+                                          asp-action="Approve"
+                                          asp-route-id="@user.Id"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="btn btn-success btn-sm"
+                                                onclick="return confirm('Bu satıcıyı onaylamak istediğinize emin misiniz?');">
+                                            Onayla
+                                        </button>
+
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">
+                                        -
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="mt-3">
+            <strong>Toplam Kullanıcı Sayısı:</strong>
+            @Model.Users.Count
+        </div>
+    }
+
+</div>

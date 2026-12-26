@@ -1,0 +1,72 @@
+﻿@model ECommerce.Admin.ViewModels.CategoryCreateViewModel
+
+@{
+    ViewData["Title"] = "Kategori Oluştur";
+}
+
+<div class="container mt-4">
+    <h2>Kategori Oluştur</h2>
+    <hr />
+
+    @if (ViewBag.SuccessMessage != null)
+    {
+        <div class="alert alert-success">
+            @ViewBag.SuccessMessage
+        </div>
+    }
+
+    <form asp-controller="Category"
+          asp-action="Create"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">
+                Kategori Adı
+            </label>
+
+            <input asp-for="Name" class="form-control" />
+
+            <span asp-validation-for="Name"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Color" class="form-label">
+                Renk Kodu
+            </label>
+
+            <input asp-for="Color"
+                   class="form-control"
+                   placeholder="FF5733" />
+
+            <span asp-validation-for="Color"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="IconCssClass" class="form-label">
+                İkon CSS Sınıfı
+            </label>
+
+            <input asp-for="IconCssClass"
+                   class="form-control"
+                   placeholder="bi bi-laptop" />
+
+            <span asp-validation-for="IconCssClass"
+                  class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Kategori Oluştur
+        </button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

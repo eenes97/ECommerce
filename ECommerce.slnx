@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="App.Data/App.Data.csproj" Id="74d335bc-c0a8-425c-9c75-52e824874f6b" />
+  <Project Path="ECommerce.Admin/ECommerce.Admin.csproj" />
+  <Project Path="ECommerce.Web/ECommerce.Web.csproj" />
+</Solution>

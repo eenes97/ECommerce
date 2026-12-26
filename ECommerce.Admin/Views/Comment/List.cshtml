@@ -1,0 +1,172 @@
+﻿
+@model ECommerce.Admin.Models.Comment.CommentListViewModel
+
+@{
+    ViewData["Title"] = "Ürün Yorumları";
+}
+
+<div class="container-fluid mt-4 mb-5">
+
+    <div class="row mb-4">
+        <div class="col-12">
+
+            <h2>Ürün Yorumları</h2>
+
+            <p class="text-muted">
+                Ürünlere yapılan yorumları görüntüleyebilir
+                ve onay bekleyen yorumları onaylayabilirsiniz.
+            </p>
+
+        </div>
+    </div>
+
+    @if (TempData["CommentSuccess"] is string successMessage)
+    {
+        <div class="alert alert-success" role="alert">
+            @successMessage
+        </div>
+    }
+
+    @if (TempData["CommentError"] is string errorMessage)
+    {
+        <div class="alert alert-danger" role="alert">
+            @errorMessage
+        </div>
+    }
+
+    @if (Model.Comments.Count == 0)
+    {
+        <div class="alert alert-info">
+            Sistemde henüz ürün yorumu bulunmuyor.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow mb-4">
+
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">
+                    Yorum Listesi
+                </h6>
+            </div>
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover"
+                           width="100%">
+
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Ürün Adı</th>
+                                <th>Kullanıcı</th>
+                                <th>Yorum</th>
+                                <th>Yıldız</th>
+                                <th>Tarih</th>
+                                <th>Onay Durumu</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var comment in Model.Comments)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @comment.Id
+                                    </td>
+
+                                    <td>
+                                        @comment.ProductName
+                                    </td>
+
+                                    <td>
+                                        @comment.UserEmail
+                                    </td>
+
+                                    <td style="min-width: 200px;">
+                                        @comment.Text
+                                    </td>
+
+                                    <td>
+                                        <span class="text-warning">
+                                            @for (int i = 0; i < comment.StarCount; i++)
+                                            {
+                                                <span>★</span>
+                                            }
+                                        </span>
+
+                                        <small class="text-muted">
+                                            (@comment.StarCount/5)
+                                        </small>
+                                    </td>
+
+                                    <td>
+                                        @comment.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                                    </td>
+
+                                    <td>
+                                        @if (comment.IsConfirmed)
+                                        {
+                                            <span class="badge badge-success">
+                                                Onaylandı
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-warning">
+                                                Onay Bekliyor
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @if (!comment.IsConfirmed)
+                                        {
+                                            <form asp-controller="Comment"
+                                                  asp-action="Approve"
+                                                  asp-route-id="@comment.Id"
+                                                  method="post">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <button type="submit"
+                                                        class="btn btn-success btn-sm"
+                                                        onclick="return confirm('Bu yorumu onaylamak istediğinize emin misiniz?');">
+                                                    Onayla
+                                                </button>
+
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                -
+                                            </span>
+                                        }
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="mt-3">
+                    <strong>Toplam Yorum:</strong>
+                    @Model.Comments.Count
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

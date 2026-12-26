@@ -1,0 +1,25 @@
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+
+# Development settings
+**/appsettings.Development.json
+**/appsettings.Local.json
+
+# Secrets and certificates
+secrets.json
+*.pfx
+*.key
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

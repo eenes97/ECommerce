@@ -1,0 +1,63 @@
+﻿@model ECommerce.Admin.ViewModels.CategoryDeleteViewModel
+
+@{
+    ViewData["Title"] = "Kategori Sil";
+}
+
+<div class="container mt-4">
+    <h2>Kategori Sil</h2>
+    <hr />
+
+    <div class="alert alert-warning">
+        Bu kategoriyi silmek istediğinizden emin misiniz?
+    </div>
+    @if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="alert alert-danger" role="alert">
+        @errorMessage
+    </div>
+}
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Kategori Bilgileri</h5>
+
+            <p>
+                <strong>Kategori ID:</strong> @Model.Id
+            </p>
+
+            <p>
+                <strong>Kategori Adı:</strong> @Model.Name
+            </p>
+
+            <p>
+                <strong>Renk Kodu:</strong> @Model.Color
+            </p>
+
+            <p>
+                <strong>İkon CSS Sınıfı:</strong>
+                @Model.IconCssClass
+            </p>
+        </div>
+    </div>
+
+    <form asp-controller="Category"
+          asp-action="Delete"
+          asp-route-id="@Model.Id"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="Id" />
+
+        <button type="submit" class="btn btn-danger">
+            Kategoriyi Sil
+        </button>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="btn btn-secondary">
+            İptal
+        </a>
+    </form>
+</div>

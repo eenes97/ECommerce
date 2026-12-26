@@ -1,0 +1,164 @@
+﻿@{
+    ViewData["Title"] = "Comment Approval";
+}
+
+<!-- Page Heading -->
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">
+        Comment Approval
+    </h1>
+</div>
+
+<div class="row">
+
+    <!-- Comment Approval Card -->
+    <div class="col-lg-8">
+
+        <div class="card shadow mb-4">
+
+            <!-- Card Header -->
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">
+                    Comment Information
+                </h6>
+            </div>
+
+            <!-- Card Body -->
+            <div class="card-body">
+
+                <div class="alert alert-info" role="alert">
+                    <i class="fas fa-info-circle mr-1"></i>
+                    This comment is waiting for administrator approval.
+                </div>
+
+                <!-- Comment ID -->
+                <div class="form-group">
+                    <label>
+                        <strong>Comment ID</strong>
+                    </label>
+
+                    <p class="form-control-plaintext">
+                        2
+                    </p>
+                </div>
+
+                <!-- User -->
+                <div class="form-group">
+                    <label>
+                        <strong>User</strong>
+                    </label>
+
+                    <p class="form-control-plaintext">
+                        Jane Smith
+                    </p>
+                </div>
+
+                <!-- Product -->
+                <div class="form-group">
+                    <label>
+                        <strong>Product</strong>
+                    </label>
+
+                    <p class="form-control-plaintext">
+                        Fresh Bananas
+                    </p>
+                </div>
+
+                <!-- Rating -->
+                <div class="form-group">
+                    <label>
+                        <strong>Rating</strong>
+                    </label>
+
+                    <p class="form-control-plaintext">
+                        <span class="text-warning">
+                            ★★★★☆
+                        </span>
+                        4 / 5
+                    </p>
+                </div>
+
+                <!-- Comment -->
+                <div class="form-group">
+                    <label>
+                        <strong>Comment</strong>
+                    </label>
+
+                    <div class="border rounded p-3 bg-light">
+                        The product arrived quickly and was fresh.
+                    </div>
+                </div>
+
+                <!-- Status -->
+                <div class="form-group mt-3">
+                    <label>
+                        <strong>Current Status</strong>
+                    </label>
+
+                    <p>
+                        <span class="badge badge-warning">
+                            Pending
+                        </span>
+                    </p>
+                </div>
+
+                <hr>
+
+                <!-- Approval Form -->
+                <form action="#" method="post">
+
+                    <button type="submit"
+                            class="btn btn-success">
+
+                        <i class="fas fa-check mr-1"></i>
+                        APPROVE COMMENT
+
+                    </button>
+
+                    <a asp-controller="Comment"
+                       asp-action="List"
+                       class="btn btn-secondary ml-2">
+
+                        <i class="fas fa-arrow-left mr-1"></i>
+                        BACK TO COMMENTS
+
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Information Card -->
+    <div class="col-lg-4">
+
+        <div class="card shadow mb-4">
+
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">
+                    Information
+                </h6>
+            </div>
+
+            <div class="card-body">
+
+                <p>
+                    <i class="fas fa-comment text-primary mr-1"></i>
+                    Review the comment before approving it.
+                </p>
+
+                <p class="mb-0">
+                    Approved comments can be displayed on the product page.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

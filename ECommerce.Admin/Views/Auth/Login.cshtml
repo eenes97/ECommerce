@@ -1,0 +1,88 @@
+﻿@model ECommerce.Admin.ViewModels.AdminLoginViewModel
+
+@{
+    ViewData["Title"] = "Yönetici Girişi";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yönetici Girişi</title>
+
+    
+    <link href="~/sbadmin/vendor/fontawesome-free/css/all.min.css"
+          rel="stylesheet" />
+
+    <link href="~/sbadmin/css/sb-admin-2.min.css"
+          rel="stylesheet" />
+
+</head>
+
+<body class="bg-gradient-primary">
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-6 col-lg-7 col-md-9">
+                <div class="card o-hidden border-0 shadow-lg my-5">
+                    <div class="card-body p-5">
+
+                        <div class="text-center">
+                            <h1 class="h4 text-gray-900 mb-4">
+                                Yönetici Paneli Girişi
+                            </h1>
+                        </div>
+
+                        <form asp-controller="Auth"
+                              asp-action="Login"
+                              method="post"
+                              class="user">
+
+                            @Html.AntiForgeryToken()
+
+                            <div asp-validation-summary="ModelOnly"
+                                 class="text-danger mb-3"></div>
+
+                            <div class="form-group">
+                                <input asp-for="Email"
+                                       class="form-control form-control-user"
+                                       placeholder="E-posta adresiniz" />
+                                <span asp-validation-for="Email"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <input asp-for="Password"
+                                       type="password"
+                                       class="form-control form-control-user"
+                                       placeholder="Şifreniz" />
+                                <span asp-validation-for="Password"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <button type="submit"
+                                    class="btn btn-primary btn-user btn-block">
+                                Giriş Yap
+                            </button>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="~/sbadmin/vendor/jquery/jquery.min.js"></script>
+
+    <script src="~/sbadmin/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/sbadmin/js/sb-admin-2.min.js"></script>
+
+
+</body>
+</html>
+

@@ -1,0 +1,273 @@
+﻿@model ECommerce.Web.Models.Cart.CartEditViewModel
+@{
+    ViewData["Title"] = "Sepetim";
+}
+
+<!-- Hero Section Begin -->
+<section class="hero hero-normal">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="hero__categories">
+                    <div class="hero__categories__all">
+                        <i class="fa fa-bars"></i>
+                        <span>All departments</span>
+                    </div>
+                    <ul>
+                        <li><a href="#">Fresh Meat</a></li>
+                        <li><a href="#">Vegetables</a></li>
+                        <li><a href="#">Fruit & Nut Gifts</a></li>
+                        <li><a href="#">Fresh Berries</a></li>
+                        <li><a href="#">Ocean Foods</a></li>
+                        <li><a href="#">Butter & Eggs</a></li>
+                        <li><a href="#">Fastfood</a></li>
+                        <li><a href="#">Fresh Onion</a></li>
+                        <li><a href="#">Papayaya & Crisps</a></li>
+                        <li><a href="#">Oatmeal</a></li>
+                        <li><a href="#">Fresh Bananas</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-9">
+                <div class="hero__search">
+                    <div class="hero__search__form">
+                        <form action="#">
+                            <div class="hero__search__categories">
+                                All Categories
+                                <span class="arrow_carrot-down"></span>
+                            </div>
+                            <input type="text" placeholder="What do you need?">
+                            <button type="submit" class="site-btn">SEARCH</button>
+                        </form>
+                    </div>
+                    <div class="hero__search__phone">
+                        <div class="hero__search__phone__icon">
+                            <i class="fa fa-phone"></i>
+                        </div>
+                        <div class="hero__search__phone__text">
+                            <h5>+65 11.188.888</h5>
+                            <span>support 24/7 time</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Hero Section End -->
+<!-- Breadcrumb Section Begin -->
+<section class="breadcrumb-section set-bg" data-setbg="/ogani/img/breadcrumb.jpg">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <div class="breadcrumb__text">
+                    <h2>Sepetim</h2>
+
+                    <div class="breadcrumb__option">
+                        <a asp-controller="Home"
+                           asp-action="Index">
+                            Anasayfa
+                        </a>
+
+                        <span>Sepetim</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Breadcrumb Section End -->
+<!-- Shoping Cart Section Begin -->
+<section class="shoping-cart spad">
+    <div class="container">
+
+        @if (TempData["CartSuccess"] is string successMessage)
+        {
+            <div class="alert alert-success" role="alert">
+                @successMessage
+            </div>
+        }
+
+        @if (TempData["CartError"] is string errorMessage)
+        {
+            <div class="alert alert-danger" role="alert">
+                @errorMessage
+            </div>
+        }
+
+        @if (Model.Items.Count == 0)
+        {
+            <div class="alert alert-info" role="alert">
+                Sepetinizde henüz ürün bulunmuyor.
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-lg-12">
+
+                    <div class="shoping__cart__table">
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th class="shoping__product">Ürün Adı</th>
+                                    <th>Birim Fiyat</th>
+                                    <th>Adet</th>
+                                    <th>Toplam</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+
+
+                            <tbody>
+                                @foreach (var item in Model.Items)
+                                {
+                                    <tr>
+                                        <td class="shoping__cart__item">
+                                            <h5>@item.ProductName</h5>
+
+                                            @if (!item.Enabled)
+                                            {
+                                                <span class="text-danger">
+                                                    Bu ürün satışta değil.
+                                                </span>
+                                            }
+                                            else if (item.Quantity > item.StockAmount)
+                                            {
+                                                <span class="text-danger">
+                                                    Stok yetersiz.
+                                                </span>
+                                            }
+                                        </td>
+
+                                        <td class="shoping__cart__price">
+                                            @item.UnitPrice.ToString("N2") ₺
+                                        </td>
+
+                                        
+                                        <td class="shoping__cart__quantity">
+
+                                            @if (item.Enabled && item.StockAmount > 0)
+                                            {
+                                                <form asp-controller="Cart"
+                                                      asp-action="Edit"
+                                                      method="post"
+                                                      class="d-flex align-items-center justify-content-center">
+
+                                                    @Html.AntiForgeryToken()
+
+                                                    <input type="hidden"
+                                                           name="CartItemId"
+                                                           value="@item.Id" />
+
+                                                    <input type="number"
+                                                           name="Quantity"
+                                                           value="@item.Quantity"
+                                                           min="1"
+                                                           max="@item.StockAmount"
+                                                           required
+                                                           class="form-control text-center"
+                                                           style="width: 75px; margin-right: 10px;" />
+
+                                                    <button type="submit"
+                                                            class="btn btn-warning btn-sm">
+                                                        GÜNCELLE
+                                                    </button>
+
+                                                </form>
+                                            }
+                                            else
+                                            {
+                                                <span>@item.Quantity</span>
+                                                <small class="text-danger d-block">
+                                                    Ürün şu anda satışta değil.
+                                                </small>
+                                            }
+
+                                        </td>
+
+
+                                        <td class="shoping__cart__total">
+                                            @item.TotalPrice.ToString("N2") ₺
+                                        </td>
+
+                                        <td class="shoping__cart__item__close">
+
+                                            <form asp-controller="Cart"
+                                                  asp-action="DeleteProduct"
+                                                  asp-route-id="@item.Id"
+                                                  method="post">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <button type="submit"
+                                                        class="btn btn-danger btn-sm"
+                                                        title="Ürünü Sepetten Kaldır">
+                                                    <i class="fa fa-trash"></i>
+                                                    SİL
+                                                </button>
+
+                                            </form>
+
+                                        </td>
+
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        }
+
+        <div class="row">
+
+            <div class="col-lg-6">
+                <div class="shoping__cart__btns">
+
+                    <a asp-controller="Home"
+                       asp-action="Listing"
+                       class="primary-btn cart-btn">
+                        ALIŞVERİŞE DEVAM ET
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="shoping__checkout">
+
+                    <h5>Sepet Özeti</h5>
+
+                    <ul>
+                        <li>
+                            Toplam Ürün Adedi
+                            <span>@Model.TotalQuantity</span>
+                        </li>
+
+                        <li>
+                            Genel Toplam
+                            <span>
+                                @Model.TotalAmount.ToString("N2") ₺
+                            </span>
+                        </li>
+                    </ul>
+
+                    @if (Model.Items.Count > 0)
+                    {
+                        <p class="text-muted">
+                            Sipariş oluşturma işlemi
+                            sonraki adımlarda etkinleştirilecektir.
+                        </p>
+                    }
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<!-- Shoping Cart Section End -->

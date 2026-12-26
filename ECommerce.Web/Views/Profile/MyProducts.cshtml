@@ -1,0 +1,298 @@
+﻿@model List<ECommerce.Web.Models.Profile.ProfileMyProductsViewModel>
+@{
+    ViewData["Title"] = "Ürünlerim";
+}
+
+<!-- Hero Section Begin -->
+<section class="hero hero-normal">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-3">
+                <div class="hero__categories">
+
+                    <div class="hero__categories__all">
+                        <i class="fa fa-bars"></i>
+                        <span>All departments</span>
+                    </div>
+
+                    <ul>
+                        <li><a href="#">Fresh Meat</a></li>
+                        <li><a href="#">Vegetables</a></li>
+                        <li><a href="#">Fruit & Nut Gifts</a></li>
+                        <li><a href="#">Fresh Berries</a></li>
+                        <li><a href="#">Ocean Foods</a></li>
+                        <li><a href="#">Butter & Eggs</a></li>
+                        <li><a href="#">Fastfood</a></li>
+                        <li><a href="#">Fresh Onion</a></li>
+                        <li><a href="#">Papayaya & Crisps</a></li>
+                        <li><a href="#">Oatmeal</a></li>
+                        <li><a href="#">Fresh Bananas</a></li>
+                    </ul>
+
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+
+                <div class="hero__search">
+
+                    <div class="hero__search__form">
+                        <form action="#">
+
+                            <div class="hero__search__categories">
+                                All Categories
+                                <span class="arrow_carrot-down"></span>
+                            </div>
+
+                            <input type="text"
+                                   placeholder="What do you need?">
+
+                            <button type="submit"
+                                    class="site-btn">
+                                SEARCH
+                            </button>
+
+                        </form>
+                    </div>
+
+                    <div class="hero__search__phone">
+
+                        <div class="hero__search__phone__icon">
+                            <i class="fa fa-phone"></i>
+                        </div>
+
+                        <div class="hero__search__phone__text">
+                            <h5>+90 312 000 00 00</h5>
+                            <span>support 24/7 time</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- Hero Section End -->
+<!-- Breadcrumb Section Begin -->
+<section class="breadcrumb-section set-bg"
+         data-setbg="/ogani/img/breadcrumb.jpg">
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+
+                <div class="breadcrumb__text">
+
+                    <h2>My Products</h2>
+
+                    <div class="breadcrumb__option">
+
+                        <a asp-controller="Home"
+                           asp-action="Index">
+                            Home
+                        </a>
+
+                        <span>My Products</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</section>
+<!-- Breadcrumb Section End -->
+<!-- My Products Section Begin -->
+<section class="spad">
+
+    <div class="container">
+
+        <div class="row">
+
+            <!-- Profile Menu -->
+            <div class="col-lg-3 col-md-4">
+
+                <div class="sidebar">
+
+                    <div class="sidebar__item">
+
+                        <h4>My Account</h4>
+
+                        <ul>
+
+                            <li>
+                                <a asp-controller="Profile"
+                                   asp-action="Details">
+                                    Profile Information
+                                </a>
+                            </li>
+
+                            <li>
+                                <a asp-controller="Profile"
+                                   asp-action="MyOrders">
+                                    My Orders
+                                </a>
+                            </li>
+
+                            <li>
+                                <a asp-controller="Profile"
+                                   asp-action="MyProducts">
+                                    My Products
+                                </a>
+                            </li>
+
+                            <li>
+                                <a asp-controller="Product"
+                                   asp-action="Create">
+                                    Add Product
+                                </a>
+                            </li>
+
+                            <li>
+                                <a asp-controller="Auth"
+                                   asp-action="Logout">
+                                    Logout
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Products -->
+            <div class="col-lg-9 col-md-8">
+
+                <div class="d-flex justify-content-between
+                    align-items-center mb-4">
+
+                    <div class="section-title"
+                         style="margin-bottom: 0;">
+
+                        <h2>My Products</h2>
+
+                    </div>
+
+                    <a asp-controller="Product"
+                       asp-action="Create"
+                       class="site-btn">
+
+                        ADD PRODUCT
+
+                    </a>
+
+                </div>
+
+
+                
+                @if (Model.Count == 0)
+                {
+                    <div class="alert alert-info" role="alert">
+                        Henüz oluşturduğunuz bir ürün bulunmuyor.
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered">
+
+                            <thead>
+                                <tr>
+                                    <th>Ürün Adı</th>
+                                    <th>Kategori</th>
+                                    <th>Fiyat</th>
+                                    <th>Stok</th>
+                                    <th>Durum</th>
+                                    <th>Oluşturulma Tarihi</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                @foreach (var product in Model)
+                                {
+                                    <tr>
+                                        <td>@product.Name</td>
+
+                                        <td>@product.CategoryName</td>
+
+                                        <td>
+                                            @product.Price.ToString("N2") ₺
+                                        </td>
+
+                                        <td>@product.StockAmount</td>
+
+                                        <td>
+                                            @if (product.Enabled)
+                                            {
+                                                <span class="badge badge-success">
+                                                    Aktif
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-danger">
+                                                    Pasif
+                                                </span>
+                                            }
+                                        </td>
+
+                                        <td>
+                                            @product.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                                        </td>
+
+                                        <td>
+                                            @if (product.Enabled)
+                                            {
+                                                <a asp-controller="Product"
+                                                   asp-action="Edit"
+                                                   asp-route-id="@product.Id"
+                                                   class="btn btn-warning btn-sm mb-1">
+                                                    DÜZENLE
+                                                </a>
+
+                                                <a asp-controller="Product"
+                                                   asp-action="Delete"
+                                                   asp-route-id="@product.Id"
+                                                   class="btn btn-danger btn-sm mb-1">
+                                                    SİL
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">
+                                                    İşlem yapılamıyor
+                                                </span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                }
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- My Products Section End -->
